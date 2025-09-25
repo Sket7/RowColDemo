@@ -70,25 +70,6 @@ fun DemoScreen(modifier: Modifier = Modifier) {
 
 }
 
-@Composable
-fun DemoText(text: String, fontSize: Float) {
-    Text(
-        text = text,
-        fontSize = fontSize.sp, fontWeight = FontWeight.Bold
-    )
-}
-
-
-@Composable
-fun DemoSlider(sliderPosition: Float, onPositionChange: (Float) -> Unit) {
-    Slider(
-        modifier = Modifier.padding(10.dp),
-        valueRange = 20f..38f,
-        value = sliderPosition,
-        onValueChange = { onPositionChange(it) }
-    )
-}
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
