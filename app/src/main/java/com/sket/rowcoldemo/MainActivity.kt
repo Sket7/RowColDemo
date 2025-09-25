@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -47,20 +48,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun DemoScreen(modifier: Modifier = Modifier) {
-    var sliderPosition by remember { mutableFloatStateOf(20f) }
-    val handlePositionChange = { position: Float -> sliderPosition = position }
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxSize()
-    ) {
-        DemoText(text = "Welcome to Compose", fontSize = sliderPosition)
-        Spacer(modifier = Modifier.height(150.dp))
-        DemoSlider(sliderPosition = sliderPosition, onPositionChange = handlePositionChange)
-        Text(
-            style = MaterialTheme.typography.headlineMedium,
-            text = sliderPosition.toInt().toString() + " sp"
-        )
+    Row(modifier) {
+        TextCell("1")
+        TextCell("2")
+        TextCell("3")
     }
 }
 
