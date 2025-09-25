@@ -48,16 +48,26 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun DemoScreen(modifier: Modifier = Modifier) {
-    Row(modifier) {
-        TextCell("1")
-        TextCell("2")
-        TextCell("3")
+    Column(modifier.padding(horizontal = 10.dp, vertical = 20.dp)) {
+        Text(
+            text = "Row"
+
+        )
+        Row {
+            TextCell("1")
+            TextCell("2")
+            TextCell("3")
+        }
+        Text(
+            text = "Column"
+        )
+        Column {
+            TextCell("1")
+            TextCell("2")
+            TextCell("3")
+        }
     }
-    Column(modifier) {
-        TextCell("1")
-        TextCell("2")
-        TextCell("3")
-    }
+
 }
 
 @Composable
@@ -95,8 +105,10 @@ fun TextCell(text: String, modifier: Modifier = Modifier) {
         .padding(4.dp)
         .size(100.dp, 100.dp)
         .border(width = 4.dp, color = Color.Black)
-    Text(text = text, cellModifier.then(modifier),
+    Text(
+        text = text, cellModifier.then(modifier),
         fontSize = 80.sp,
         fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Center)
+        textAlign = TextAlign.Center
+    )
 }
